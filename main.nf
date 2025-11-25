@@ -20,6 +20,9 @@ workflow {
     }
     println "Output directory: '${output_dir}'"
     
+    // Initialize template_files_ch to empty channel for yaml-only runs
+    template_files_ch = Channel.value([])
+    
     if (params.input_yaml) {
         input_yaml_path = file(params.input_yaml)
 
